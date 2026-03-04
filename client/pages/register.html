@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register – SubSync</title>
+    <meta name="description" content="Create your SubSync account and start sharing subscriptions." />
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/auth.css" />
+</head>
+
+<body>
+    <div class="auth-page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-logo">
+                    <div class="auth-logo-icon">⚡</div>
+                    <h1>SubSync</h1>
+                    <p>Create your account — it's free.</p>
+                </div>
+
+                <div id="authError" class="auth-error"></div>
+
+                <form class="auth-form" id="registerForm" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="name">Full Name</label>
+                        <input class="form-input" type="text" id="name" placeholder="Jane Doe" required
+                            autocomplete="name" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input class="form-input" type="email" id="email" placeholder="you@example.com" required
+                            autocomplete="email" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <input class="form-input" type="password" id="password" placeholder="At least 6 characters"
+                            required autocomplete="new-password" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="confirmPassword">Confirm Password</label>
+                        <input class="form-input" type="password" id="confirmPassword" placeholder="Repeat password"
+                            required autocomplete="new-password" />
+                    </div>
+                    <button class="auth-btn" type="submit" id="submitBtn">Create Account</button>
+                </form>
+
+                <div class="auth-divider">or</div>
+                <div class="auth-switch">
+                    Already have an account? <a href="/pages/login.html">Sign in →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script>
+        Auth.redirectIfAuth();
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            const btn = document.getElementById('submitBtn');
+            const errEl = document.getElementById('authError');
+            errEl.classList.remove('visible');
+
+            if (!name || !email || !password || !confirm) {
+                errEl.textContent = 'Please fill in all fields.';
+                errEl.classList.add('visible');
+                return;
+            }
+            if (password.length < 6) {
+                errEl.textContent = 'Password must be at least 6 characters.';
+                errEl.classList.add('visible');
+                return;
+            }
+            if (password !== confirm) {
+                errEl.textContent = 'Passwords do not match.';
+                errEl.classList.add('visible');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Creating account...';
+
+            try {
+                const data = await api.post('/api/auth/register', { name, email, password });
+                Auth.save(data.token, data.user);
+                toast('Account created! Welcome to SubSync 🎉', 'success');
+                setTimeout(() => (window.location.href = '/pages/dashboard.html'), 900);
+            } catch (err) {
+                errEl.textContent = err.message || 'Registration failed.';
+                errEl.classList.add('visible');
+                btn.disabled = false;
+                btn.textContent = 'Create Account';
+            }
+        });
+    </script>
+</body>
+
+</html>

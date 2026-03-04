@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat – SubSync</title>
+    <meta name="description" content="Real-time chat for subscription rooms." />
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/chat.css" />
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="/pages/index.html" class="navbar-brand">
+            <div class="logo-icon">⚡</div>SubSync
+        </a>
+        <div class="navbar-links">
+            <a href="/pages/marketplace.html">Marketplace</a>
+            <a href="/pages/dashboard.html">Dashboard</a>
+        </div>
+        <div class="navbar-actions">
+            <button onclick="history.back()" class="btn btn-outline btn-sm">← Back</button>
+            <div class="nav-avatar" id="navAvatar" onclick="window.location='/pages/profile.html'">U</div>
+        </div>
+    </nav>
+
+    <div class="chat-page">
+        <div class="chat-layout">
+            <!-- MEMBERS SIDEBAR -->
+            <aside class="chat-members">
+                <div class="members-title">Active Now</div>
+                <div id="membersList">
+                    <div style="color:rgba(255,255,255,0.3);font-size:0.8rem;padding:0.5rem">No active users yet</div>
+                </div>
+            </aside>
+
+            <!-- CHAT MAIN -->
+            <div class="chat-main">
+                <div class="chat-header">
+                    <div class="chat-header-info">
+                        <h3 id="chatRoomName">Loading room...</h3>
+                        <p id="chatRoomSub">Connecting...</p>
+                    </div>
+                    <div class="chat-header-actions">
+                        <a id="viewSubBtn" href="#" class="btn btn-outline btn-sm"
+                            style="color:#fff;border-color:rgba(255,255,255,0.2)">View Details</a>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div style="text-align:center;color:rgba(255,255,255,0.25);font-size:0.85rem;margin:auto">
+                        Joining room...
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <div class="chat-input-row">
+                        <input type="text" id="msgInput" placeholder="Type a message..." maxlength="1000"
+                            autocomplete="off" />
+                        <button class="send-btn" id="sendBtn">➤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/socket.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/pages/chat.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubSync – Real-Time Subscription Marketplace</title>
+  <meta name="description" content="Discover, share, and manage digital subscriptions collaboratively with SubSync." />
+  <link rel="stylesheet" href="../css/main.css" />
+  <style>
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #0F0E1A 0%, #1a1540 45%, #0F1628 100%);
+      position: relative;
+      overflow: hidden;
+      padding-top: 70px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(108,99,255,0.15), transparent 70%);
+      top: -200px; right: -200px;
+      animation: heroOrb 10s ease-in-out infinite;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,201,167,0.1), transparent 70%);
+      bottom: -100px; left: -100px;
+      animation: heroOrb 12s ease-in-out infinite reverse;
+    }
+    @keyframes heroOrb {
+      0%,100% { transform: translate(0,0) scale(1); }
+      50%      { transform: translate(40px,-30px) scale(1.1); }
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(108,99,255,0.15);
+      border: 1px solid rgba(108,99,255,0.3);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary-light);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title .accent { background: linear-gradient(135deg, var(--primary-light), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-desc { font-size: 1.1rem; color: rgba(255,255,255,0.6); margin-bottom: 2.5rem; line-height: 1.7; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-stat-value { font-size: 1.75rem; font-weight: 800; color: #fff; }
+    .hero-stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.45); margin-top: 2px; }
+
+    /* Hero Visual */
+    .hero-visual { display: flex; flex-direction: column; gap: 1rem; }
+    .hero-card {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 1.25rem;
+      transition: transform 0.3s ease;
+    }
+    .hero-card:hover { transform: translateX(-8px); }
+    .hero-card-row { display: flex; align-items: center; gap: 12px; }
+    .hero-card-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 1.3rem; flex-shrink: 0;
+    }
+    .hero-card-title { font-weight: 700; color: #fff; font-size: 0.95rem; }
+    .hero-card-sub { font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 2px; }
+    .hero-card-price { margin-left: auto; font-weight: 800; color: var(--accent); font-size: 1.05rem; }
+    .hero-card-bar { height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; margin-top: 0.75rem; overflow: hidden; }
+    .hero-card-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+
+    /* Features */
+    .features { padding: 100px 0; background: var(--bg); }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .feature-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 2rem;
+      border: 1px solid rgba(0,0,0,0.05);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .feature-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: rgba(108,99,255,0.15); }
+    .feature-icon { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, rgba(108,99,255,0.12), rgba(0,201,167,0.08)); display: grid; place-items: center; font-size: 1.5rem; margin-bottom: 1.25rem; }
+    .feature-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .feature-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+
+    /* CTA Section */
+    .cta-section { padding: 100px 0; background: linear-gradient(135deg, #0F0E1A 0%, #1a1540 100%); text-align: center; }
+    .cta-section h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: #fff; margin-bottom: 1rem; }
+    .cta-section p { color: rgba(255,255,255,0.6); font-size: 1.1rem; margin-bottom: 2rem; }
+
+    /* Footer */
+    footer { background: #080814; color: rgba(255,255,255,0.35); text-align: center; padding: 2rem; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.05); }
+    footer a { color: var(--primary-light); }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="/pages/index.html" class="navbar-brand">
+      <div class="logo-icon">⚡</div>
+      SubSync
+    </a>
+    <div class="navbar-links">
+      <a href="/pages/marketplace.html">Marketplace</a>
+      <a href="/pages/dashboard.html">Dashboard</a>
+    </div>
+    <div class="navbar-actions" id="navActions">
+      <a href="/pages/login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="/pages/register.html" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-eyebrow">⚡ Real-Time Marketplace</div>
+        <h1 class="hero-title">Share Subscriptions,<br><span class="accent">Save Together</span></h1>
+        <p class="hero-desc">SubSync connects people to share premium digital subscriptions — Netflix, Spotify, Adobe, and more. Split costs instantly with real-time collaboration.</p>
+        <div class="hero-cta">
+          <a href="/pages/register.html" class="btn btn-primary btn-lg">Start for Free →</a>
+          <a href="/pages/marketplace.html" class="btn btn-outline btn-lg">Browse Plans</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-value">10K+</div>
+            <div class="hero-stat-label">Active Users</div>
+          </div>
+          <div>
+            <div class="hero-stat-value">$2M+</div>
+            <div class="hero-stat-label">Saved Monthly</div>
+          </div>
+          <div>
+            <div class="hero-stat-value">500+</div>
+            <div class="hero-stat-label">Subscriptions</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-row">
+            <div class="hero-card-icon" style="background:rgba(239,68,68,0.1)">🎬</div>
+            <div>
+              <div class="hero-card-title">Netflix Premium</div>
+              <div class="hero-card-sub">3 of 4 slots filled</div>
+            </div>
+            <div class="hero-card-price">$4.99/mo</div>
+          </div>
+          <div class="hero-card-bar"><div class="hero-card-fill" style="width:75%"></div></div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-row">
+            <div class="hero-card-icon" style="background:rgba(16,185,129,0.1)">🎵</div>
+            <div>
+              <div class="hero-card-title">Spotify Family</div>
+              <div class="hero-card-sub">5 of 6 slots filled</div>
+            </div>
+            <div class="hero-card-price">$2.50/mo</div>
+          </div>
+          <div class="hero-card-bar"><div class="hero-card-fill" style="width:83%"></div></div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-row">
+            <div class="hero-card-icon" style="background:rgba(59,130,246,0.1)">🎨</div>
+            <div>
+              <div class="hero-card-title">Adobe Creative Cloud</div>
+              <div class="hero-card-sub">1 of 3 slots filled</div>
+            </div>
+            <div class="hero-card-price">$8.00/mo</div>
+          </div>
+          <div class="hero-card-bar"><div class="hero-card-fill" style="width:33%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="container">
+      <div style="text-align:center;max-width:600px;margin:0 auto">
+        <h2 style="font-size:2.5rem;font-weight:800;margin-bottom:1rem">Everything you need to share smarter</h2>
+        <p style="color:var(--text-secondary);font-size:1.05rem">A complete platform for discovering, sharing, and managing digital subscriptions collaboratively.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3 class="feature-title">Smart Marketplace</h3>
+          <p class="feature-desc">Browse and filter hundreds of shared subscription listings across streaming, software, gaming, and more.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💬</div>
+          <h3 class="feature-title">Real-Time Chat</h3>
+          <p class="feature-desc">Chat directly with subscription owners before joining. Build trust and clarify details in real time.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <h3 class="feature-title">Instant Notifications</h3>
+          <p class="feature-desc">Get notified the moment someone joins your subscription, a slot fills, or a message arrives.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3 class="feature-title">Spending Dashboard</h3>
+          <p class="feature-desc">Track your monthly spend, upcoming renewals, and all subscriptions in one beautiful dashboard.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3 class="feature-title">Secure Authentication</h3>
+          <p class="feature-desc">Industry-standard JWT authentication with bcrypt password hashing keeps your account safe.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3 class="feature-title">Real-Time Everything</h3>
+          <p class="feature-desc">Powered by Socket.io — every update, message, and notification happens instantly without refreshing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to save on subscriptions?</h2>
+      <p>Join thousands of users sharing smarter every day.</p>
+      <a href="/pages/register.html" class="btn btn-accent btn-lg">Create Free Account →</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2024 SubSync. Built with ❤️ using Node.js, Express, MongoDB &amp; Socket.io</p>
+  </footer>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    // Update navbar if logged in
+    window.addEventListener('DOMContentLoaded', () => {
+      if (Auth.isLoggedIn()) {
+        const user = Auth.getUser();
+        document.getElementById('navActions').innerHTML = `
+          <a href="/pages/dashboard.html" class="btn btn-outline btn-sm">Dashboard</a>
+          <div class="nav-avatar" title="${user.name}" onclick="window.location='/pages/profile.html'">${user.name[0].toUpperCase()}</div>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>
